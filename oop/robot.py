@@ -1,3 +1,4 @@
+# robot.py
 # A class describing a robot
 
 
@@ -27,6 +28,22 @@ class Robot:
     def display(self):
         print(f"I am {self.name}")
 
+    # get one year older
+    def grow(self):
+        self.age = self.age + 1
+
+    # gain energy, but never more than the maximum
+    def eat(self, amount):
+        self.energy = self.energy + amount
+        if self.energy > self.MAX_ENERGY:
+            self.energy = self.MAX_ENERGY
+
+    # use up energy, but never drop below zero
+    def move(self, distance):
+        self.energy = self.energy - distance
+        if self.energy < 0:
+            self.energy = 0
+
     # formal string representation, for programmers
     def __repr__(self):
         return f"Robot(name={self.name}, age={self.age}, energy={self.energy})"
@@ -39,6 +56,11 @@ class Robot:
 # Only runs when this file is executed directly
 if __name__ == "__main__":
     robot = Robot()
-    robot.display()
     print(repr(robot))
-    print(robot)
+    robot.eat(150)      # 0 + 150 = 150, capped at 100
+    print(repr(robot))
+    robot.move(40)      # energy 100 -> 60
+    print(repr(robot))
+    robot.move(100)     # 60 - 100 = -40, stopped at 0
+    robot.grow()        # age 0 -> 1
+    print(repr(robot))
