@@ -1,4 +1,3 @@
-# planet.py
 # A class describing a planet that holds humans and robots
 
 from human import Human
@@ -7,34 +6,39 @@ from robot import Robot
 
 class Planet:
     def __init__(self, name="Planet"):
-        # instance attributes: each planet has its own name and lists
+        # instance attributes: each planet has its own name and inhabitants
         self.name = name
-        self.humans = []    # starts with no humans
-        self.robots = []    # starts with no robots
+        # one dictionary holding a list for each type of inhabitant
+        self.inhabitants = {
+            'humans': [],
+            'robots': []
+        }
 
     # add a human object to the list of humans
     def add_human(self, human):
-        self.humans.append(human)
+        self.inhabitants['humans'].append(human)
 
     # remove a human object from the list of humans
     def remove_human(self, human):
-        self.humans.remove(human)
+        self.inhabitants['humans'].remove(human)
 
     # add a robot object to the list of robots
     def add_robot(self, robot):
-        self.robots.append(robot)
+        self.inhabitants['robots'].append(robot)
 
     # remove a robot object from the list of robots
     def remove_robot(self, robot):
-        self.robots.remove(robot)
+        self.inhabitants['robots'].remove(robot)
 
     # formal string representation, for programmers
     def __repr__(self):
-        return f"Planet(name={self.name}, humans={self.humans}, robots={self.robots})"
+        return f"Planet(name={self.name}, inhabitants={self.inhabitants})"
 
     # informal string representation, for people
     def __str__(self):
-        return f"Planet {self.name} has {len(self.humans)} humans and {len(self.robots)} robots."
+        humans = len(self.inhabitants['humans'])
+        robots = len(self.inhabitants['robots'])
+        return f"Planet {self.name} has {humans} humans and {robots} robots."
 
 
 # Only runs when this file is executed directly
