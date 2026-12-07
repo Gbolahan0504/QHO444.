@@ -1,35 +1,17 @@
-# A class describing a human
+# human.py
+# A human is a type of inhabitant
+
+from inhabitant import Inhabitant
 
 
-class Human:
-    # class attribute: a constant shared by every human
-    MAX_ENERGY = 100
+class Human(Inhabitant):
+    def __init__(self, name="Human", age=0, energy=Inhabitant.MAX_ENERGY):
+        # hand the values to the parent class to set up name, age and energy
+        super().__init__(name, age, energy)
 
-    def __init__(self):
-        # instance attributes: each human gets its own copy
-        self.name = "Human"
-        self.age = 0
-        self.energy = Human.MAX_ENERGY    # start with full energy
-
+    # show the human's name
     def display(self):
-        # Show the human's name
         print(f"I am {self.name}")
-
-    # get one year older
-    def grow(self):
-        self.age = self.age + 1
-
-    # gain energy, but never more than the maximum
-    def eat(self, amount):
-        self.energy = self.energy + amount
-        if self.energy > self.MAX_ENERGY:
-            self.energy = self.MAX_ENERGY
-
-    # use up energy, but never drop below zero
-    def move(self, distance):
-        self.energy = self.energy - distance
-        if self.energy < 0:
-            self.energy = 0
 
     # formal string representation, for programmers
     def __repr__(self):
@@ -42,12 +24,13 @@ class Human:
 
 # Only runs when this file is executed directly
 if __name__ == "__main__":
+    # create an object of type Human
     human = Human()
+
+    # display the current state of the object
     print(repr(human))
-    human.move(30)      # energy 100 -> 70
-    print(repr(human))
-    human.eat(50)       # 70 + 50 = 120, capped at 100
-    print(repr(human))
-    human.move(500)     # 100 - 500 = -400, stopped at 0
-    human.grow()        # age 0 -> 1
+
+    # these methods now come from Inhabitant
+    human.move(10)
+    human.grow()
     print(repr(human))
