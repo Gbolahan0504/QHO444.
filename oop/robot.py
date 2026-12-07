@@ -1,4 +1,3 @@
-# robot.py
 # A class describing a robot
 
 
@@ -28,8 +27,18 @@ class Robot:
     def display(self):
         print(f"I am {self.name}")
 
+    # formal string representation, for programmers
+    def __repr__(self):
+        return f"Robot(name={self.name}, age={self.age}, energy={self.energy})"
+
+    # informal string representation, for people
+    def __str__(self):
+        return f"Robot {self.name} is {self.age} years old."
+
 
 # Only runs when this file is executed directly
 if __name__ == "__main__":
     robot = Robot()
     robot.display()
+    print(repr(robot))
+    print(robot)
